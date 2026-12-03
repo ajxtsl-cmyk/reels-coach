@@ -16,8 +16,17 @@ const st = await api('/status');
 ok('status lists all four networks', ['instagram', 'facebook', 'tiktok', 'youtube'].every(n => st.j.networks?.[n]));
 const unauth = await fetch(`${URL_}/functions/v1/api/connect/sandbox`, { method: 'POST', body: '{}' });
 ok('api rejects calls without sign-in', unauth.status === 401);
-const live = await api('/connect/start', { network: 'tiktok' });
-ok('live connect explains missing setup instead of failing silently', live.j.live === false && live.j.missing?.length > 0 && live.j.message);
+// networks without keys explain what is missing; networks with keys return a real authorize URL
+const notLive = ['instagram', 'facebook', 'tiktok', 'youtube'].find(n => !st.j.networks[n].live);
+if (notLive) {
+  const live = await api('/connect/start', { network: notLive });
+  ok(`live connect (${notLive}) explains missing setup instead of failing silently`, live.j.live === false && live.j.missing?.length > 0 && live.j.message);
+}
+if (st.j.networks.tiktok.live) {
+  const tt = await api('/connect/start', { network: 'tiktok' }), u = new URL(tt.j.url), q = u.searchParams;
+  ok('tiktok: real authorize URL with exactly the allowed scopes', u.host === 'www.tiktok.com' && u.pathname === '/v2/auth/authorize/' && q.get('scope') === 'user.info.basic,video.publish,video.list' && !!q.get('client_key') && !!q.get('state'));
+  ok('tiktok: callback is the Antzy redirect URI and no secret is in the URL', q.get('redirect_uri') === `${URL_}/functions/v1/api/connect/callback/tiktok` && !q.has('client_secret'));
+}
 
 // clean slate
 await c.from('posts').delete().eq('owner_id', uid);
