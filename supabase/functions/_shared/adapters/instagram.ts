@@ -4,7 +4,7 @@ import { cfg } from '../env.ts';
 import { fetchJson } from '../http.ts';
 import { AuthError, LimitError, SetupError, type NetworkAdapter, type PublishInput, type PublishResult } from './types.ts';
 const V = async () => (await cfg('IG_GRAPH_VERSION')) || 'v23.0';
-const SCOPES = ['instagram_business_basic', 'instagram_business_content_publish', 'instagram_business_manage_comments', 'instagram_business_manage_insights'];
+const SCOPES = ['instagram_business_basic', 'instagram_business_content_publish', 'instagram_business_manage_insights'];
 function check(r: { ok: boolean; status: number; body: any }, what: string) {
   if (r.ok && !r.body?.error) return r.body;
   const e = r.body?.error || {}, msg = `${what}: ${e.message || r.status}`;

@@ -35,7 +35,7 @@ Dashboard → Authentication:
 1. https://developers.facebook.com/apps → Create app → use case **"Manage messaging & content on Instagram"** (Business type).
 2. Instagram → **API setup with Instagram login** → Business login settings → OAuth redirect URI:
    `https://witiqhvwneakocpvbqyo.supabase.co/functions/v1/api/connect/callback/instagram`
-3. Permissions used: `instagram_business_basic`, `instagram_business_content_publish`, `instagram_business_manage_comments`, `instagram_business_manage_insights`.
+3. Permissions used: `instagram_business_basic`, `instagram_business_content_publish`, `instagram_business_manage_insights` (comment counts come from insights; Antzy does not request `instagram_business_manage_comments`).
 4. Secrets: `IG_APP_ID` (Instagram app ID), `IG_APP_SECRET` (Instagram app secret). Optional `IG_GRAPH_VERSION` (default `v23.0`).
 5. **Review**: until App Review grants *Advanced Access* for those permissions, only Instagram accounts added as testers (App roles → Instagram testers) can connect.
    Needs Business Verification of the Meta business, a privacy policy URL, a data-deletion URL/instructions, and a screencast of: connect → upload → approve → post → insights.

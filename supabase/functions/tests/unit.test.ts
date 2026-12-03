@@ -100,3 +100,11 @@ Deno.test('stripe: MYR checkout body and webhook signature', async () => {
   assert(await verifyWebhook(payload, `t=${t},v1=${sig}`, 'whsec_x'));
   assert(!(await verifyWebhook(payload, `t=${t},v1=deadbeef`, 'whsec_x')));
 });
+
+Deno.test('instagram asks only for basic, publish and insights (no comment management)', async () => {
+  Deno.env.set('IG_APP_ID', 'test-app');
+  const { instagram } = await import('../_shared/adapters/instagram.ts');
+  const scope = new URL(await instagram.authUrl({ state: 's', redirectUri: 'https://example.test/cb' } as never)).searchParams.get('scope');
+  assertEquals(scope, 'instagram_business_basic,instagram_business_content_publish,instagram_business_manage_insights');
+  Deno.env.delete('IG_APP_ID');
+});
