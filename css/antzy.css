@@ -106,3 +106,6 @@ details summary { cursor: pointer; list-style: none; } details summary::-webkit-
 .filebtn { cursor: pointer; }
 :focus-visible { outline: 3px solid #f2a7b6; outline-offset: 2px; }
 .main > a.btn.ghost.small:first-child, .main > .row:first-child > a.btn.ghost.small { align-self: flex-start; }
+
+.legal-foot { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 16px; margin-top: 18px; padding-top: 12px; border-top: 1px solid var(--line, #dfe2d8); font-size: 13px; }
+.legal-foot a, .agree a { color: inherit; text-decoration: underline; }

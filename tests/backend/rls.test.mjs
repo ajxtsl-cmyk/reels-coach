@@ -62,6 +62,8 @@ const { error: r2 } = await A.c.rpc('srv_get_token', { p_connection: '00000000-0
 ok('client cannot read tokens', !!r2);
 const { error: r3 } = await A.c.rpc('srv_config', { k: 'cron_secret' });
 ok('client cannot read server config', !!r3);
+const { error: r4 } = await A.c.rpc('srv_purge_dead_tokens');
+ok('client cannot run the token purge', !!r4);
 const { data: st } = await A.c.from('post_stats').insert({ owner_id: A.uid, post_id: pA.id, views: 999999 }).select();
 ok('client cannot write statistics', !st || st.length === 0);
 

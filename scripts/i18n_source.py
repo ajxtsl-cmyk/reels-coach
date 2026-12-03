@@ -155,4 +155,6 @@ T = {
 "nt.limit": ("Had pos {n} dicapai. Luluskan pos semula nanti.", "已达到 {n} 发布上限。稍后再批准一次。"),
 "nt.trial": ("Instagram belum benarkan reel percubaan untuk akaun ini. Pos sebagai reel biasa?", "Instagram 还没有为这个账号开放试播 Reel。改为普通 Reel 发布？"),
 "nt.billing": ("Bayaran anda tidak berjaya. Kemas kini kad untuk terus mengepos.", "你的付款没有成功。请更新银行卡以继续发布。"),
+"legal.privacy": ("Dasar Privasi", "隐私政策"), "legal.terms": ("Terma Perkhidmatan", "服务条款"), "legal.deletion": ("Pemadaman data", "数据删除"),
+"auth.agree": ("Dengan membuat akaun, anda bersetuju dengan {terms} dan {privacy}.", "创建账号即表示你同意{terms}和{privacy}。"),
 }

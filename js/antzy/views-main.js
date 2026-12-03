@@ -24,7 +24,7 @@ R.login = () => `<section class="auth"><div class="logo big"><span class="dot"><
   <form class="card form" id="authForm" onsubmit="return false">
     <label>${esc(t('auth.email', 'Email'))}<input type="email" name="email" autocomplete="email" required></label>
     ${authMode !== 'forgot' ? `<label>${esc(t('auth.pw', 'Password'))}<input type="password" name="pw" minlength="8" autocomplete="${authMode === 'up' ? 'new-password' : 'current-password'}" required></label>` : ''}
-    ${authMode === 'up' ? `<label>${esc(t('auth.brand', 'Brand name'))}<input name="brand" placeholder="${esc(t('auth.brandPh', 'e.g. Kedai Kek Ana'))}" required></label><p class="small muted">${esc(t('auth.oneBrand', 'One brand per account. Free trial, no card needed.'))}</p>` : ''}
+    ${authMode === 'up' ? `<label>${esc(t('auth.brand', 'Brand name'))}<input name="brand" placeholder="${esc(t('auth.brandPh', 'e.g. Kedai Kek Ana'))}" required></label><p class="small muted">${esc(t('auth.oneBrand', 'One brand per account. Free trial, no card needed.'))}</p><p class="small muted agree">${t('auth.agree', 'By creating an account you agree to the {terms} and the {privacy}.', { terms: `<a href="terms/">${esc(t('legal.terms', 'Terms of Service'))}</a>`, privacy: `<a href="privacy/">${esc(t('legal.privacy', 'Privacy Policy'))}</a>` })}</p>` : ''}
     <button class="btn primary big" data-act="authGo">${esc(authMode === 'in' ? t('auth.in', 'Sign in') : authMode === 'up' ? t('auth.up', 'Create account') : t('auth.sendLink', 'Send reset link'))}</button>
   </form>
   <button class="btn ghost" data-act="demo">${esc(t('auth.demo', 'Look around with sample data'))}</button>

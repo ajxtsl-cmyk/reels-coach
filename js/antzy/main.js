@@ -22,11 +22,15 @@ export function render(keepScroll) {
   const view = R[r.tab] || R.home;
   let html;
   try { html = view(r); } catch (e) { console.error(e); html = `<div class="card err"><b>${esc(t('err.title', 'That did not work'))}</b><p>${esc(e.message)}</p><button class="btn primary" data-act="reload">${esc(t('err.retry', 'Try again'))}</button></div>`; }
-  app.innerHTML = (open ? '' : header()) + `<main class="main" id="main">${html}</main>`;
+  app.innerHTML = (open ? '' : header()) + `<main class="main" id="main">${html}${r.tab === 'new' ? '' : legalFooter()}</main>`;
   document.getElementById('tabs').innerHTML = open || r.tab === 'new' ? '' : TABS.map(([k, en, key]) => `<a href="#${k}" class="tab${r.tab === k ? ' on' : ''}" ${r.tab === k ? 'aria-current="page"' : ''}>${esc(t(key, en))}</a>`).join('');
   document.body.classList.toggle('no-tabs', open || r.tab === 'new');
   window.scrollTo(0, keepScroll ? prev : 0); scrollMem.key = location.hash;
   A.__after?.forEach(fn => fn(r));
+}
+// Stable public URLs (also given to Meta, TikTok and Google app reviews).
+export function legalFooter() {
+  return `<footer class="legal-foot"><a href="privacy/">${esc(t('legal.privacy', 'Privacy Policy'))}</a><a href="terms/">${esc(t('legal.terms', 'Terms of Service'))}</a><a href="data-deletion/">${esc(t('legal.deletion', 'Data deletion'))}</a></footer>`;
 }
 function header() {
   const sample = S.mode === 'demo' || S.posts.some(p => p.dry_run) || S.conns.some(c => c.mode === 'sandbox');

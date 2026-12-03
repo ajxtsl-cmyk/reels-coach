@@ -1,0 +1,13 @@
+:root{--bg:#f3f4ef;--ink:#15211d;--muted:#5d6b66;--line:#d9ddd5;--acc:#11735f;--red:#c8203f}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif}
+.wrap{max-width:760px;margin:0 auto;padding:24px 18px 64px}
+header.lg{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:8px}
+.logo{font:800 22px "Bricolage Grotesque",system-ui,sans-serif;color:var(--ink);text-decoration:none;display:flex;align-items:center;gap:8px}
+.logo .dot{width:12px;height:12px;border-radius:50%;background:var(--red);display:inline-block}
+h1{font:800 30px/1.2 "Bricolage Grotesque",system-ui,sans-serif;margin:18px 0 4px}h2{font-size:19px;margin:30px 0 6px}h3{font-size:16px;margin:18px 0 4px}
+.meta{color:var(--muted);font-size:14px}a{color:var(--acc)}
+.box{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin:16px 0}
+.ph{background:#fff3c4;border:1px dashed #b38600;border-radius:6px;padding:0 5px;font-weight:600}
+table{border-collapse:collapse;width:100%;font-size:14px;background:#fff}td,th{border:1px solid var(--line);padding:8px;text-align:left;vertical-align:top}
+ol li,ul li{margin:4px 0}
+footer.lg{margin-top:40px;padding-top:16px;border-top:1px solid var(--line);font-size:14px;color:var(--muted)}footer.lg a{margin-right:14px}

@@ -123,10 +123,27 @@ async def live(pg):
     await pg.click('button[data-act=npWhen][data-v=now]'); await pg.click('#approveBtn'); await pg.wait_for_timeout(12000)
     ok('live: approved post published to sandbox and marked simulated', 'Posted · simulated' in await pg.inner_text('main'))
 
+async def legal(pg):
+    await pg.goto(ROOT + '#login'); await pg.evaluate('localStorage.clear(); sessionStorage.clear()'); await pg.reload(); await pg.wait_for_timeout(800)
+    ok('login: legal footer has 3 links', await pg.locator('footer.legal-foot a').count() == 3)
+    await pg.click('button[data-act=authMode][data-v=up]'); await pg.wait_for_timeout(200)
+    ok('sign-up: agree line links Terms and Privacy', await pg.locator('.agree a[href="terms/"]').count() == 1 and await pg.locator('.agree a[href="privacy/"]').count() == 1)
+    await pg.locator('.agree a[href="privacy/"]').click(); await pg.wait_for_load_state()
+    ok('privacy link opens the policy', pg.url.rstrip('/').endswith('/privacy'))
+    checks = {'privacy/': ['Limited Use', 'Personal Data Protection Act 2010', 'T.S. Low Sdn. Bhd.', 'YouTube Terms of Service', 'do not sell', 'Dasar Privasi', 'AES-256-GCM'],
+              'terms/': ['Terms of Service', 'Malaysia', 'YouTube Terms of Service', 'Antzy posts only what you approve'],
+              'data-deletion/': ['Delete my account', 'myaccount.google.com/permissions', 'Arahan pemadaman data']}
+    for path, words in checks.items():
+        r = await pg.goto(ROOT + path); txt = await pg.inner_text('body')
+        ok(f'legal page {path} loads with key content', r.status == 200 and all(w in txt for w in words), [w for w in words if w not in txt])
+        ok(f'legal page {path} marks the contact email placeholder', await pg.locator('.ph').count() >= 1)
+    await pg.goto(ROOT + '#login'); await pg.wait_for_timeout(300)
+
 async def main():
     async with async_playwright() as p:
         b = await p.chromium.launch(); pg = await b.new_page(viewport={'width': 390, 'height': 844})
         errs = []; pg.on('pageerror', lambda e: errs.append(str(e)))
+        await legal(pg)
         await demo(pg)
         if ENVF: await live(pg)
         else: print('SKIP live part (set ANTZY_ENV)')

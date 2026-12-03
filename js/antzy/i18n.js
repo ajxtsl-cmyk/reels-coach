@@ -457,7 +457,11 @@ export const MS = {
 "nt.reconnect": "{n} telah log keluar Antzy. Sambung semula untuk hantar pos anda.",
 "nt.limit": "Had pos {n} dicapai. Luluskan pos semula nanti.",
 "nt.trial": "Instagram belum benarkan reel percubaan untuk akaun ini. Pos sebagai reel biasa?",
-"nt.billing": "Bayaran anda tidak berjaya. Kemas kini kad untuk terus mengepos."
+"nt.billing": "Bayaran anda tidak berjaya. Kemas kini kad untuk terus mengepos.",
+"legal.privacy": "Dasar Privasi",
+"legal.terms": "Terma Perkhidmatan",
+"legal.deletion": "Pemadaman data",
+"auth.agree": "Dengan membuat akaun, anda bersetuju dengan {terms} dan {privacy}."
 };
 export const ZH = {
 "tab.home": "首页",
@@ -917,5 +921,9 @@ export const ZH = {
 "nt.reconnect": "{n} 已把 Antzy 登出。重新连接后发送帖子。",
 "nt.limit": "已达到 {n} 发布上限。稍后再批准一次。",
 "nt.trial": "Instagram 还没有为这个账号开放试播 Reel。改为普通 Reel 发布？",
-"nt.billing": "你的付款没有成功。请更新银行卡以继续发布。"
+"nt.billing": "你的付款没有成功。请更新银行卡以继续发布。",
+"legal.privacy": "隐私政策",
+"legal.terms": "服务条款",
+"legal.deletion": "数据删除",
+"auth.agree": "创建账号即表示你同意{terms}和{privacy}。"
 };

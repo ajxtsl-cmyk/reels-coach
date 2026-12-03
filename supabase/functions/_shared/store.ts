@@ -138,5 +138,7 @@ export async function runTrending() {
 export async function runCleanup() {
   const { data } = await admin().from('videos').select('id,storage_path').lt('delete_after', new Date().toISOString()).limit(100);
   if (data?.length) { await admin().storage.from('videos').remove(data.map(v => v.storage_path)); await admin().from('videos').delete().in('id', data.map(v => v.id)); }
-  return { deleted: data?.length || 0 };
+  // saved logins that stopped working are removed within 7 days (Privacy Policy, Google API policy)
+  const { data: purged } = await admin().rpc('srv_purge_dead_tokens');
+  return { deleted: data?.length || 0, tokensPurged: (purged as number) || 0 };
 }

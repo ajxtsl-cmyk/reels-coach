@@ -108,6 +108,11 @@ Without a key, captions come from Antzy's BM / EN / 中文 templates (works now)
 
 ## 9. Before public launch
 
-* Privacy policy, terms and data-deletion pages on your own domain (all four networks ask for them).
+* Legal pages (built from `scripts/build-legal.py`; edit the facts at the top and re-run):
+  - Privacy Policy: https://ajxtsl-cmyk.github.io/reels-coach/privacy/
+  - Terms of Service: https://ajxtsl-cmyk.github.io/reels-coach/terms/
+  - Data deletion instructions: https://ajxtsl-cmyk.github.io/reels-coach/data-deletion/
+  Still to fill in (shown highlighted on the pages): contact email, company registration number, registered address. Have a lawyer review before public launch.
+  Use these URLs in Meta App Dashboard (Privacy Policy URL, Terms URL, User data deletion → Data deletion instructions URL), TikTok app settings, and the Google OAuth consent screen.
 * A custom domain for the app (GitHub Pages custom domain or another host), then update Site URL, redirect URLs and `ANTZY_APP_URL`.
 * Supabase Free plan: 50 MB per upload, 1 GB storage, projects pause after a week without activity. Upgrade to Pro (US$25/month) before real customers — that is a paid change, so it is not done.
