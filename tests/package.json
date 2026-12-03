@@ -1,10 +1,10 @@
 {
   "name": "tests",
   "version": "1.0.0",
-  "description": "",
+  "description": "Antzy backend tests. Files share test users, so they run one at a time.",
   "main": "index.js",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "test:backend": "node --test --test-concurrency=1 backend/"
   },
   "keywords": [],
   "author": "",

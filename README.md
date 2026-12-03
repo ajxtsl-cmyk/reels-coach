@@ -28,7 +28,7 @@ What needs real credentials, and how to get them: **[SETUP.md](SETUP.md)**. Unti
 python3 -m http.server 18931            # open http://127.0.0.1:18931/
 python3 scripts/build-i18n.py           # after changing UI text (fails on missing BM/ZH keys)
 cd supabase/functions && deno test -A tests/          # unit
-cd tests && npm ci && ANTZY_ENV=… node --test backend/  # RLS + sandbox flow against the antzy project
+cd tests && npm ci && ANTZY_ENV=… node --test --test-concurrency=1 backend/  # RLS + sandbox flow (one file at a time: they share test users)
 ANTZY_ENV=… python3 tests/e2e/antzy_e2e.py              # browser e2e (needs the local server)
 ```
 `ANTZY_ENV` points to a file (kept outside the repo) holding test-user logins; the backend tests need the service-role key there too.
