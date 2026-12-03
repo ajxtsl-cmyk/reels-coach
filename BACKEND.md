@@ -1,16 +1,27 @@
-# Antzy backend plan (not built yet)
+# Antzy backend
 
-Today everything runs in the browser. These parts need a server and are shown as **coming soon**:
+Supabase project `antzy` (ref `witiqhvwneakocpvbqyo`, Free plan). Credentials and reviews: see [SETUP.md](SETUP.md).
 
-1. **Account connections** (Instagram, TikTok, Facebook, YouTube; LinkedIn and Bluesky later): official OAuth flows, tokens kept server side, never in the page.
-2. **Publishing**: read approved entries from the queue (`queue.json` schema v2), post per platform with its own caption/title, write back `queue-status.json` entries. Metricool stays an option for scheduling.
-3. **Analytics sync**: write `data/metricool.json` (or call platform APIs) on a schedule.
-4. **Media upload**: store the video the user picks in the Composer and return a public `mediaUrl`.
-5. **Remix Lab, server side**
-   - Transcribe a video the **user supplies or owns the rights to** (speech to text), detect cuts, read on-screen text, measure pacing and hook timing.
-   - Feed that to the same rule-based breakdown the app already runs on pasted text.
-   - No downloading, scraping or re-posting of other people's videos. Links are references only.
-6. **Make the video** (Remix Lab step 3): the app already exports `antzy.video-brief` v1 JSON (scenes, voiceover, on-screen text, durations, caption). The backend would send it to a video generator (HeyGen and/or Higgsfield), poll for the render, and return a file URL for the Composer. `generation.status` moves from `not_requested` → `queued` → `rendering` → `ready` / `failed`.
-7. Billing, promo codes and invoices (UI preview only today).
+## Data (supabase/migrations)
+- `0001_core` — brands (one per owner), settings, connections (tokens encrypted with AES-GCM, key in Vault), videos, post groups, posts (one per network), post metrics, remakes, kits, trending runs/items, plans, subscriptions, notifications, usage.
+- `0002_security` — RLS on every public table (owner-only; trending and plans read-only), sign-up trigger, private `videos` storage bucket (50 MB, video types, owner folder).
+- `0003_worker` — `srv_*` RPCs for the service role only (claim due posts with `for update skip locked`, config lookup from Vault).
+- `0004_cron` — pg_cron + pg_net jobs: publish every minute, insights 03:00 MYT, trending every 6 h, cleanup 03:30 MYT.
+- `0005_retry`, `0006_hardening`, `0007_pause` — re-approve resets retries, fixed `search_path`, pause holds approved posts.
 
-Principles: user data stays theirs, originality checks stay on (the brief warns when 6+ words in a row match a pasted source), and nothing posts without the user approving it.
+Guards in the database: a post can only move to `approved` by its owner, status changes after approval are worker-only, and posted rows can't be deleted.
+
+## Functions
+- **api** (`/functions/v1/api/...`, checks the user's JWT itself): `status`, `connect/start|callback|sandbox`, `disconnect`, `captions/draft`, `publish/kick`, `insights/refresh`, `billing/checkout|portal`, `stripe/webhook` (signature-checked), `account/delete`.
+- **worker** (called by pg_cron with `x-antzy-cron` = Vault `ANTZY_CRON_SECRET`; 403 otherwise): `publish`, `insights`, `trending`, `cleanup`.
+- **Adapters** (`_shared/adapters`): Instagram (Instagram Login, reels + trial reels), Facebook Pages reels, TikTok Direct Post (creator info, privacy, SELF_ONLY until audited), YouTube resumable upload + Analytics, and `sandbox` (simulated, labelled). Errors map to `needs_reconnect` (expired login) or `held` (limit / setup), never silent failure.
+- Limits per network (`_shared/limits.js`, shared with the browser): length, size, daily cap, 30-minute gap, YouTube app-wide upload cap.
+
+## Deploy
+```bash
+scripts/bundle-functions.sh        # → single-file bundles (deno bundle)
+```
+Deploy the bundles as `api` and `worker` with `verify_jwt = false` (Supabase dashboard, CLI `supabase functions deploy --no-verify-jwt`, or MCP). Apply migrations in order.
+
+## Not in v1
+Several brands / team roles (Studio plan), AI video analysis of the user's own uploads, video generation (HeyGen / Higgsfield) from the remake brief, LinkedIn / Bluesky.

@@ -12,7 +12,7 @@ export const youtubeProvider: TrendingProvider = {
   name: 'youtube', formats: ['shorts', 'videos'],
   async available() { return !!(await cfg('YOUTUBE_API_KEY')); },
   async fetch({ window, format, region, niche }) {
-    const key = (await cfg('YOUTUBE_API_KEY'))!, shortsMax = Number(await cfg('SHORTS_MAX_SEC')) || 60;
+    const key = (await cfg('YOUTUBE_API_KEY'))!, shortsMax = Number(await cfg('SHORTS_MAX_SEC')) || 180;
     const after = new Date(Date.now() - WIN_MS[window]).toISOString();
     const q = new URLSearchParams({ part: 'id', type: 'video', order: 'viewCount', publishedAfter: after, regionCode: region, maxResults: '50', key });
     if (format === 'shorts') q.set('videoDuration', 'short');

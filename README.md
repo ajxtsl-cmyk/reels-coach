@@ -1,16 +1,34 @@
 # Antzy
 
-A phone-first social manager and coach for short video, built on the method of *The Viral Reels Playbook — 2026 Edition* (Buzzfy Research, 2026): **Hold them. Get sent. Repeat.** Summaries are in our own words, for personal use; not affiliated with Buzzfy.
+Phone-first social manager and coach for short video (Instagram, Facebook, TikTok, YouTube), for Malaysian small businesses. Bahasa Melayu, English and 中文.
 
-**Works today (no backend, data in `localStorage`)**
-- Hook Lab, opening checker, draft score, 60-second checklist, fix-it order, reel scorecard
-- Composer for Instagram, TikTok, Facebook and YouTube (per-platform caption, YouTube title, limits and tips, schedule or post-now) → queue → `queue.json`
-- Unified calendar and queue; analytics and library filterable by platform
-- Hot streak (48 h), Second life (repost / Trial Reel), 30-day plan, playbook reader and case files
-- **Remix Lab**: paste a viral video's link (reference only) plus its transcript/caption → breakdown (hook family, beats, pacing, format, caption, share trigger) → an **original** remake brief → **Make the video**: scenes, voiceover, on-screen text and timing exported as `antzy.video-brief` JSON/text. It never downloads or copies other people's videos, and warns if wording repeats the source.
-- Metricool data layer: `data/metricool.json` (see `METRICOOL.md`); otherwise clearly labelled sample data
-- Billing, Help center, Settings: UI only; payments and connecting accounts are marked *coming soon*
+Live: https://ajxtsl-cmyk.github.io/reels-coach/ · older single-page coach: [/classic/](https://ajxtsl-cmyk.github.io/reels-coach/classic/)
 
-**Coming soon (needs a backend, see `BACKEND.md`)**: connecting accounts, direct publishing, AI video analysis, video generation (HeyGen / Higgsfield), billing.
+## What it does (v1)
+- Sign up / log in (Supabase Auth, email + password), one brand per account. Without an account, **Try with sample data** runs fully in the browser.
+- Upload a video once → video checks → per-network captions (BM / EN / 中文, AI or template drafts, opening check) → per-network options → **Approve** → posts now or at the chosen time. Nothing is posted without approval; pausing auto-post holds everything.
+- Planner (week / month, drag kit ideas onto days), Queue (retry, skip, hold), Insights per post and per network, remake list.
+- Coach: hook lab, video kit builder (hooks × content × CTA, 5 brands from the video kit), Top 5 trending (Day / Week / Month, format filter, **Remix this** → original remake brief). Trending shows title, numbers, thumbnail and link only; Antzy never downloads or re-posts anyone's video.
+- Billing in ringgit through Stripe (test mode; prices not set yet).
 
-Run locally: `python3 -m http.server` and open `index.html`.
+What needs real credentials, and how to get them: **[SETUP.md](SETUP.md)**. Until then each network runs in a labelled *sandbox* that simulates posting.
+
+## Layout
+| Path | |
+| --- | --- |
+| `index.html`, `js/antzy/`, `css/antzy.css` | the app (ES modules, no build step) |
+| `supabase/migrations/` | schema, RLS, storage, scheduler |
+| `supabase/functions/api`, `worker`, `_shared` | Edge Functions (Deno) — see [BACKEND.md](BACKEND.md) |
+| `classic/`, `js/app.js`, `data/` | the earlier coach app |
+| `scripts/` | i18n build, video-kit parser, function bundler |
+| `tests/` | e2e (Playwright), backend + RLS (Node), unit (Deno) |
+
+## Run and test
+```bash
+python3 -m http.server 18931            # open http://127.0.0.1:18931/
+python3 scripts/build-i18n.py           # after changing UI text (fails on missing BM/ZH keys)
+cd supabase/functions && deno test -A tests/          # unit
+cd tests && npm ci && ANTZY_ENV=… node --test backend/  # RLS + sandbox flow against the antzy project
+ANTZY_ENV=… python3 tests/e2e/antzy_e2e.py              # browser e2e (needs the local server)
+```
+`ANTZY_ENV` points to a file (kept outside the repo) holding test-user logins; the backend tests need the service-role key there too.
