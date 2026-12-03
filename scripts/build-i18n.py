@@ -4,6 +4,10 @@ import json, re, glob, sys, os
 here = os.path.dirname(os.path.abspath(__file__)); root = os.path.dirname(here)
 sys.path.insert(0, here); from i18n_source import T
 used = set(re.findall(r"\bt\('([\w.]+)'", ''.join(open(f, encoding='utf-8').read() for f in glob.glob(os.path.join(root, 'js/antzy/*.js')))))
+lim = open(os.path.join(root, 'supabase/functions/_shared/limits.js'), encoding='utf-8').read()
+perm_block = lim[lim.index('export const PERMISSIONS'):lim.index('export const RULES')]
+for net, body in re.findall(r"(\w+): \[(.*?)\]", perm_block, re.S):
+    used |= {f'perm.{net}.{sc}' for sc in re.findall(r"scope: '([\w.\-]+)'", body)}
 used |= {'tab.home', 'tab.planner', 'tab.queue', 'tab.insights', 'tab.more'}
 missing = sorted(used - set(T)); unused = sorted(set(T) - used)
 ms = {k: v[0] for k, v in T.items()}; zh = {k: v[1] for k, v in T.items()}

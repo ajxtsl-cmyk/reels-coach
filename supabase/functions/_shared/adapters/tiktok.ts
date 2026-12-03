@@ -1,9 +1,10 @@
 // TikTok Login Kit + Content Posting API (Direct Post). Until the app passes TikTok's audit, posts must be SELF_ONLY (private).
 import { cfg } from '../env.ts';
+import { PERMISSIONS } from '../limits.js';
 import { fetchJson } from '../http.ts';
 import { AuthError, LimitError, SetupError, type NetworkAdapter } from './types.ts';
 const API = 'https://open.tiktokapis.com/v2';
-const SCOPES = ['user.info.basic', 'video.publish', 'video.list'];
+const SCOPES = PERMISSIONS.tiktok.map(p => p.scope);
 function check(r: { ok: boolean; status: number; body: any }, what: string) {
   const e = r.body?.error;
   if (r.ok && (!e || e.code === 'ok')) return r.body;

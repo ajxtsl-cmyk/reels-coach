@@ -1,8 +1,9 @@
 // YouTube Data API v3 (videos.insert, resumable) + YouTube Analytics for shares/watch time.
 import { cfg } from '../env.ts';
+import { PERMISSIONS } from '../limits.js';
 import { fetchJson } from '../http.ts';
 import { AuthError, LimitError, SetupError, type NetworkAdapter } from './types.ts';
-const SCOPES = ['https://www.googleapis.com/auth/youtube.upload', 'https://www.googleapis.com/auth/youtube.readonly', 'https://www.googleapis.com/auth/yt-analytics.readonly'];
+const SCOPES = PERMISSIONS.youtube.map(p => 'https://www.googleapis.com/auth/' + p.scope);
 function check(r: { ok: boolean; status: number; body: any }, what: string) {
   if (r.ok) return r.body;
   const e = r.body?.error || {}, reason = e.errors?.[0]?.reason || r.body?.error, msg = `${what}: ${e.message || r.body?.error_description || r.status}`;

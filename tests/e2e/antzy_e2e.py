@@ -86,7 +86,12 @@ async def demo(pg):
     ok('Remix this opens Remix Lab with the link prefilled', 'classic' in pg.url and (await pg.locator('#rx_link').input_value()).startswith('http'))
     # connections sandbox
     await pg.goto(ROOT + '#more/connections'); await pg.wait_for_timeout(300)
+    await pg.click('button[data-act=connect][data-n=tiktok]'); await pg.wait_for_timeout(300)
+    perm = await pg.inner_text('#sheet')
+    ok('connect shows the exact permissions and why first', all(x in perm for x in ['user.info.basic', 'video.publish', 'video.list', 'Nothing is posted without your approval']), perm[:200])
+    await pg.keyboard.press('Escape'); await pg.evaluate("document.getElementById('sheet')?.remove()")
     await pg.click('button[data-act=connect][data-n=youtube]'); await pg.wait_for_timeout(300)
+    await pg.click('#sheet .btn.primary'); await pg.wait_for_timeout(400)
     await pg.click('#sheet .btn.primary'); await pg.wait_for_timeout(300)
     ok('sandbox connect labelled', 'Sandbox (simulated)' in await pg.inner_text('main'))
     # settings thresholds
@@ -113,9 +118,11 @@ async def live(pg):
     await pg.fill('input[name=email]', env['TEST_A_EMAIL']); await pg.fill('input[name=pw]', env['TEST_A_PASS'])
     await pg.click('button[data-act=authGo]'); await pg.wait_for_timeout(4000)
     ok('live: signed in to home', await pg.locator('#uploadBtn').count() == 1)
-    await pg.goto(ROOT + '#more/connections'); await pg.wait_for_timeout(1500)
+    await pg.goto(ROOT + '#more/connections'); await pg.wait_for_selector('.card.conn button[data-n=instagram]', timeout=20000); await pg.wait_for_timeout(500)
     if 'Sandbox Instagram' not in await pg.inner_text('main'):
-        await pg.click('button[data-act=connect][data-n=instagram]'); await pg.wait_for_timeout(2500); await pg.click('#sheet .btn.primary'); await pg.wait_for_timeout(2500)
+        await pg.click('button[data-act=connect][data-n=instagram]'); await pg.wait_for_timeout(500); await pg.click('#sheet .btn.primary'); await pg.wait_for_timeout(2500)
+        ok('live: dry run clearly labelled before sandbox', 'Dry run' in await pg.inner_text('#sheet'))
+        await pg.click('#sheet .btn.primary'); await pg.wait_for_timeout(2500)
     ok('live: real login not configured is explained, sandbox offered', 'not switched on yet' in await pg.inner_text('main'))
     await pg.goto(ROOT + '#home'); await pg.wait_for_timeout(500)
     await pg.set_input_files('#uploadBtn input', VID); await pg.wait_for_timeout(6000)

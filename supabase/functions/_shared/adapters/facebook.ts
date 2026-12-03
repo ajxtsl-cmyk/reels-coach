@@ -1,10 +1,11 @@
 // Facebook Page reels via the Graph API (Facebook Login for Business). Page publishing permissions are NOT confirmed in the
 // spec: verify scopes and the Reels Publishing API against Meta's Pages docs before going live.
 import { cfg } from '../env.ts';
+import { PERMISSIONS } from '../limits.js';
 import { fetchJson } from '../http.ts';
 import { AuthError, LimitError, SetupError, type NetworkAdapter } from './types.ts';
 const V = async () => (await cfg('FB_GRAPH_VERSION')) || 'v23.0';
-const SCOPES = ['pages_show_list', 'pages_read_engagement', 'pages_manage_posts', 'read_insights', 'business_management'];
+const SCOPES = PERMISSIONS.facebook.map(p => p.scope);
 function check(r: { ok: boolean; status: number; body: any }, what: string) {
   if (r.ok && !r.body?.error) return r.body;
   const e = r.body?.error || {}, msg = `${what}: ${e.message || r.status}`;

@@ -1,6 +1,7 @@
 // More screens: Coach, Video kit, Top 5, Connections, Account and billing, Settings, Help.
 import * as C from './core.js';
 import { S, RULES, NETWORKS, AppError } from './core.js';
+import { PERMISSIONS } from '../../supabase/functions/_shared/limits.js';
 import { t, esc, num, when, localInput, toast, sheet, showError, busy, ringgit } from './ui.js';
 import { A, R } from './registry.js';
 import { render, rerender } from './main.js';
@@ -118,16 +119,23 @@ R['more/connections'] = r => {
      ${S.mode === 'live' && !live ? `<p class="tiny muted">${esc(t('conn.notLive', 'Real login for {n} is not switched on yet. You can try a sandbox connection.', { n: NET(n) }))}</p>` : ''}</div>`; }).join('')}
   <p class="tiny muted">${esc(t('conn.sandboxExplain', 'Sandbox connections simulate posting and numbers so you can try Antzy. Nothing reaches the real network.'))}</p>`;
 };
-A.connect = async el => {
+// Before any login: show exactly which permissions Antzy asks for and why (same list the server requests).
+A.connect = el => {
   const n = el.dataset.n; if (!n) return;
+  const list = PERMISSIONS[n].map(p => `<li><code>${esc(p.scope)}</code><span class="small">${esc(t(`perm.${n}.${p.scope}`, p.why))}</span></li>`).join('');
+  sheet(`<p><b>${esc(t('conn.permTitle', 'Antzy will ask {n} for these permissions:', { n: NET(n) }))}</b></p><ul class="perms">${list}</ul>
+    <p class="tiny muted">${esc(t('conn.permNote', 'You can remove access at any time by disconnecting here or in your {n} settings.', { n: NET(n) }))}</p>`,
+    [{ label: t('conn.continue', 'Continue to {n}', { n: NET(n) }), primary: true, act: () => connectGo(el, n) }], { title: t('conn.connectTo', 'Connect {n}', { n: NET(n) }) });
+};
+async function connectGo(el, n) {
   busy(el, true);
   try {
     const r = await C.connect(n);
     if (r.redirecting) return;
-    sheet(`<p>${esc(r.demo ? t('conn.demoTxt', 'This is sample data. Add a sandbox connection to try posting.') : r.message || t('conn.notLive', 'Real login for {n} is not switched on yet. You can try a sandbox connection.', { n: NET(n) }))}</p>`,
+    sheet(`<p>${esc(r.demo ? t('conn.demoTxt', 'This is sample data. Add a sandbox connection to try posting.') : r.message || t('conn.notLive', 'Real login for {n} is not switched on yet. You can try a sandbox connection.', { n: NET(n) }))}</p><p class="banner"><b>${esc(t('conn.dryRun', 'Dry run: a sandbox connection simulates posting. Nothing reaches {n}.', { n: NET(n) }))}</b></p>`,
       [{ label: t('conn.useSandbox', 'Use a sandbox connection'), primary: true, act: async () => { await C.connectSandbox(n); toast(t('conn.sandboxOn', 'Sandbox {n} added. Posts are simulated.', { n: NET(n) })); rerender(); } }], { title: NET(n) });
   } finally { busy(el, false); }
-};
+}
 A.disconnect = el => {
   const n = el.dataset.n;
   sheet(`<p>${esc(t('conn.discTxt', 'Approved posts for {n} will wait on hold until you connect again.', { n: NET(n) }))}</p>`, [{ label: t('conn.disconnect', 'Disconnect'), danger: true, act: async () => { await C.disconnect(n); toast(t('conn.discDone', 'Disconnected')); rerender(); } }], { title: NET(n) });

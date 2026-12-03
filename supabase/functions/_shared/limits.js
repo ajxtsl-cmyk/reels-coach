@@ -1,5 +1,27 @@
 // Network rules shared by the app and the server. Figures re-checked against each network's docs before going live (see SETUP.md).
 export const NETWORKS = ['instagram', 'facebook', 'tiktok', 'youtube'];
+// Permissions Antzy asks each network for, with the reason shown to the user before connecting.
+// The adapters build their OAuth scope lists from this, so the screen and the real request never drift apart.
+export const PERMISSIONS = {
+  instagram: [
+    { scope: 'instagram_business_basic', why: 'Show which Instagram professional account is connected (name and ID).' },
+    { scope: 'instagram_business_content_publish', why: 'Publish the reels you approve, at the time you choose. Nothing is posted without your approval.' },
+    { scope: 'instagram_business_manage_insights', why: 'Read views, reach, likes, comment counts, shares and saves of reels Antzy posted, for your Insights.' }],
+  facebook: [
+    { scope: 'pages_show_list', why: 'List the Facebook Pages you manage so the right Page is used.' },
+    { scope: 'pages_read_engagement', why: 'Read the Page name and basic engagement counts.' },
+    { scope: 'pages_manage_posts', why: 'Publish the reels you approve to your Page. Nothing is posted without your approval.' },
+    { scope: 'read_insights', why: 'Read plays and watch time of reels Antzy posted, for your Insights.' },
+    { scope: 'business_management', why: 'Find Pages that belong to your business portfolio.' }],
+  tiktok: [
+    { scope: 'user.info.basic', why: 'Show which TikTok account is connected (display name and avatar).' },
+    { scope: 'video.publish', why: 'Post the videos you approve, with the privacy and interaction settings you choose. Nothing is posted without your approval.' },
+    { scope: 'video.list', why: 'Read view, like, comment and share counts of videos Antzy posted, for your Insights.' }],
+  youtube: [
+    { scope: 'youtube.upload', why: 'Upload the videos you approve, with the title, visibility and audience setting you choose. Nothing is posted without your approval.' },
+    { scope: 'youtube.readonly', why: 'Show which channel is connected and check the status of videos Antzy uploaded.' },
+    { scope: 'yt-analytics.readonly', why: 'Read views and watch time of videos Antzy uploaded, for your Insights.' }],
+};
 export const RULES = {
   instagram: { name: 'Instagram', short: 'IG', color: '#c13584', captionMax: 2200, captionUnit: 'chars', hashtagsMax: 30, titleMax: 0,
     video: { minSec: 3, maxSec: 900, maxBytes: 300 * 1048576, prefer: '9:16' }, dailyLimit: 100,
