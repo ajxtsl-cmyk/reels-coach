@@ -1,4 +1,4 @@
-/* Reels Coach – content data.
+/* Antzy – content data.
    Source: "The Viral Reels Playbook — 2026 Edition", Buzzfy Research (© 2026 Buzzfy).
    Everything below is a short summary in our own words with the playbook's numbers; for personal use. */
 window.RC = window.RC || {};
@@ -183,9 +183,9 @@ RC.CHECKLIST = [
 /* ---------- Fix-it order ---------- */
 RC.FIXIT = [
   { q: 'Skip rate above your normal, or above 45%?', a: 'It’s the opening. Rewrite the first line, open on the peak moment, and get words on screen in frame one.', tool: '#hooks' },
-  { q: 'Good skip rate, but under 5 shares per 100 likes?', a: 'It’s the payoff. Who would send this, and to whom? Make it more useful, more “this is so you”, or more surprising.', tool: '#check/draft' },
+  { q: 'Good skip rate, but under 5 shares per 100 likes?', a: 'It’s the payoff. Who would send this, and to whom? Make it more useful, more “this is so you”, or more surprising.', tool: '#reels/draft' },
   { q: 'Talking, but no captions?', a: 'Add them. It’s the biggest single change the playbook measured.', tool: '' },
-  { q: 'A montage or a showcase?', a: 'Wrap the same footage in a story: want, obstacle, turn.', tool: '#check/draft' },
+  { q: 'A montage or a showcase?', a: 'Wrap the same footage in a story: want, obstacle, turn.', tool: '#reels/draft' },
   { q: 'Blank caption, or a wall of hashtags?', a: 'Use the five-line caption and 1–5 specific hashtags.', tool: '' },
   { q: 'Everything looks right?', a: 'Reach can be held back for reasons that have nothing to do with the reel. Post the next one; don’t rework your plan because of one post.', tool: '' }
 ];
@@ -285,7 +285,7 @@ RC.CHAPTERS = [
       'Stories, fails, comedy and comparisons gained from opening on the peak moment (+3 to +9.8 points of skip rate saved). Aesthetic, mood and step-by-step reels did better with their natural opening.',
       'Rewrite in 30 seconds: delete everything before the first interesting word, move the result/number/twist to the front, cut to 8 words or fewer and leave the “how” unanswered.'
     ] },
-  { n: '02', title: 'Built to be sent', big: '1 : 8', bigl: 'shares to likes on breakouts (vs 1 : 55 normally)', tool: '#check/num',
+  { n: '02', title: 'Built to be sent', big: '1 : 8', bigl: 'shares to likes on breakouts (vs 1 : 55 normally)', tool: '#reels/num',
     pts: [
       'Shares are how reels reach strangers. Breakouts had 7× more shares per like, and 7 saves per 100 likes against under 2 on normal reels.',
       'Breakouts get slightly fewer likes per viewer, so the like count misleads. Track shares ÷ likes × 100. If you normally sit around 2 and one hits 10, study that one.',
@@ -294,14 +294,14 @@ RC.CHAPTERS = [
       'Three reasons people send: “this is so you”, “you need this”, “you won’t believe this”. Name who it’s for.',
       'Saves keep a reel alive. Tutorials (15.8 saves per 100 likes) and lists (12.2) are saved most. Number the steps, end on a recap frame, put details in the caption.'
     ] },
-  { n: '03', title: 'Formats that travel', big: '1.20×', bigl: 'stories: the format most likely to break out', tool: '#check/draft',
+  { n: '03', title: 'Formats that travel', big: '1.20×', bigl: 'stories: the format most likely to break out', tool: '#reels/draft',
     pts: [
       'Breakout chance vs your own normal: Story 1.20×, Raw footage 1.11×, Tutorial 1.08×, List 1.07×, Before/after 1.01×, Showcase 0.97×, Talking head 0.91×, Montage 0.75×.',
       'Showcases and montages are 44% of what gets posted; stories only 11%, so a story competes with fewer reels.',
       'You can keep showing your work: wrap it in the smallest story that works (someone wants something, something gets in the way, your footage is how it turns out).',
       'Story is first or second at every follower size and peaks for accounts with 1–5K followers. Under 1K, before/afters also did well; over 100K, raw footage was best.'
     ] },
-  { n: '04', title: 'Length, loops and pace', big: '1 in 4', bigl: 'reels watched past full length became breakouts', tool: '#check/checklist',
+  { n: '04', title: 'Length, loops and pace', big: '1 in 4', bigl: 'reels watched past full length became breakouts', tool: '#reels/checklist',
     pts: [
       'Any length from 6 seconds to 2 minutes landed within about 5% of normal. 6–15s had a slight edge (1.04–1.05×), so did 90–120s (1.05×); under 6s had the least (0.91×).',
       'What matters is watch-through: average watch above 1.5× the length → 33% broke out; under 20% → 5%.',
@@ -315,7 +315,7 @@ RC.CHAPTERS = [
       'Not talking? Still use words: any on-screen text was 1.18×. Make it a claim or a promise, not a label. Voiceover was 1.07×.',
       'Reply to a comment with a reel: the comment-card version had median views of 862 vs 282 and won 69 of 114 pairs. Pick comments that doubt, dare or ask; answer by showing; keep the card near the top.'
     ] },
-  { n: '06', title: 'The caption underneath', big: '1–5', bigl: 'hashtags did best', tool: '#check/draft',
+  { n: '06', title: 'The caption underneath', big: '1–5', bigl: 'hashtags did best', tool: '#reels/draft',
     pts: [
       'Hashtags: 1–5 → 1.04×, none → 0.97×, 6+ → 0.91×. Length: long story 1.12×, a line or paragraph about 1.0×, blank 0.78×.',
       'Winning caption traits: “POV” 1.29×, @mention/collab 1.13×, a number 1.11×, a question 1.06×, emoji 1.06×.',

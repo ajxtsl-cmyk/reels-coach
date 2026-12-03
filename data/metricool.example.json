@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "source": "metricool",
+  "syncedAt": "2026-12-03T09:00:00+08:00",
+  "brand": { "name": "Example Brand", "handle": "@example", "network": "instagram", "followers": 2400 },
+  "accounts": [
+    { "network": "instagram", "name": "Example Brand", "handle": "@example", "followers": 2400, "url": "https://instagram.com/example" },
+    { "network": "tiktok", "name": "Example Brand", "handle": "@example", "followers": 900 },
+    { "network": "facebook", "name": "Example Brand", "followers": 1500 },
+    { "network": "youtube", "name": "Example Brand", "followers": 300 }
+  ],
+  "reels": [
+    { "id": "ig-1", "network": "instagram", "date": "2026-11-20T18:00:00+08:00", "url": "https://instagram.com/reel/example1", "caption": "3 mistakes I made picking a launch date", "views": 12400, "reach": 9800, "likes": 410, "comments": 22, "shares": 61, "saves": 95, "skipRate": 33, "avgWatchSec": 11.2, "lengthSec": 24 },
+    { "id": "tt-1", "network": "tiktok", "date": "2026-11-22T20:00:00+08:00", "caption": "Same idea, shorter", "views": 5100, "likes": 230, "shares": 18, "saves": 40 }
+  ],
+  "daily": [ { "date": "2026-12-01", "network": "instagram", "reach": 1800, "followers": 2390 } ],
+  "bestTimes": [ { "day": 6, "hour": 19, "network": "instagram", "score": 92 } ],
+  "scheduled": [ { "id": "m-1", "network": "instagram", "datetime": "2026-12-06T19:00:00+08:00", "caption": "Weekend post", "status": "scheduled" } ]
+}
