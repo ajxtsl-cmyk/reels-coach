@@ -175,4 +175,5 @@ T = {
 "perm.youtube.youtube.upload": ("Muat naik video yang anda luluskan dengan tajuk, keterlihatan dan tetapan khalayak yang anda pilih. Tiada apa dipos tanpa kelulusan anda.", "按你选择的标题、可见性和受众设置上传你批准的视频。未经你批准不会发布任何内容。"),
 "perm.youtube.youtube.readonly": ("Tunjukkan saluran yang disambung dan semak status video yang dimuat naik oleh Antzy.", "显示已连接的频道，并检查 Antzy 上传的视频状态。"),
 "perm.youtube.yt-analytics.readonly": ("Baca tontonan dan masa tontonan video yang dimuat naik oleh Antzy, untuk Insight anda.", "读取 Antzy 上传的视频的观看次数和观看时长，用于你的数据洞察。"),
+"np.postingTo": ("Mengepos ke {a}", "发布到 {a}"),
 }

@@ -164,7 +164,8 @@ function netEditor(n) {
      <div class="lbl">${esc(t('np.ytVis', 'Visibility'))} *</div><select data-bind="opt" data-k="youtube.visibility"><option value="">${esc(t('np.ttChoose', 'Choose…'))}</option>${[['public', t('np.ytPublic', 'Public')], ['unlisted', t('np.ytUnlisted', 'Unlisted')], ['private', t('np.ytPrivate', 'Private')]].map(([v, l]) => `<option value="${v}"${o.visibility === v ? ' selected' : ''}>${esc(l)}</option>`).join('')}</select>
      <div class="lbl">${esc(t('np.ytKids', 'Made for kids?'))} *</div><select data-bind="opt" data-k="youtube.madeForKids"><option value="">${esc(t('np.ttChoose', 'Choose…'))}</option><option value="false"${o.madeForKids === false ? ' selected' : ''}>${esc(t('np.no', 'No'))}</option><option value="true"${o.madeForKids === true ? ' selected' : ''}>${esc(t('np.yes', 'Yes'))}</option></select>`;
   } else if (n === 'facebook') opts = `<p class="tiny muted">${esc(t('np.fbNote', 'Posts to your Facebook Page as a reel (3 to 90 seconds).'))}</p>`;
-  return `<div class="lbl">${esc(t('np.caption', 'Caption'))} <span class="tiny muted" id="cnt-${n}-caption">${counter(n, 'caption')}</span></div>
+  const acct = C.conn(n);
+  return `${acct ? `<div class="small postingto">${esc(t('np.postingTo', 'Posting to {a}', { a: acct.account_name || NET(n) }))}${acct.mode === 'sandbox' ? ` <span class="pill">${esc(t('conn.sandbox', 'Sandbox (simulated)'))}</span>` : ''}</div>` : ''}<div class="lbl">${esc(t('np.caption', 'Caption'))} <span class="tiny muted" id="cnt-${n}-caption">${counter(n, 'caption')}</span></div>
    <textarea rows="7" data-live="cap" data-net="${n}" data-field="caption">${esc(p.caption)}</textarea>
    ${iss.map(i => `<div class="tiny bad">${esc(i)}</div>`).join('')}${opts}`;
 }

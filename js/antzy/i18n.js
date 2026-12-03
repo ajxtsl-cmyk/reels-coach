@@ -480,7 +480,8 @@ export const MS = {
 "perm.tiktok.video.list": "Baca kiraan tontonan, suka, komen dan kongsi video yang dipos oleh Antzy, untuk Insight anda.",
 "perm.youtube.youtube.upload": "Muat naik video yang anda luluskan dengan tajuk, keterlihatan dan tetapan khalayak yang anda pilih. Tiada apa dipos tanpa kelulusan anda.",
 "perm.youtube.youtube.readonly": "Tunjukkan saluran yang disambung dan semak status video yang dimuat naik oleh Antzy.",
-"perm.youtube.yt-analytics.readonly": "Baca tontonan dan masa tontonan video yang dimuat naik oleh Antzy, untuk Insight anda."
+"perm.youtube.yt-analytics.readonly": "Baca tontonan dan masa tontonan video yang dimuat naik oleh Antzy, untuk Insight anda.",
+"np.postingTo": "Mengepos ke {a}"
 };
 export const ZH = {
 "tab.home": "首页",
@@ -963,5 +964,6 @@ export const ZH = {
 "perm.tiktok.video.list": "读取 Antzy 发布的视频的观看、点赞、评论和分享数，用于你的数据洞察。",
 "perm.youtube.youtube.upload": "按你选择的标题、可见性和受众设置上传你批准的视频。未经你批准不会发布任何内容。",
 "perm.youtube.youtube.readonly": "显示已连接的频道，并检查 Antzy 上传的视频状态。",
-"perm.youtube.yt-analytics.readonly": "读取 Antzy 上传的视频的观看次数和观看时长，用于你的数据洞察。"
+"perm.youtube.yt-analytics.readonly": "读取 Antzy 上传的视频的观看次数和观看时长，用于你的数据洞察。",
+"np.postingTo": "发布到 {a}"
 };
