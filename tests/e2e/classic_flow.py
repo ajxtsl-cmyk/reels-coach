@@ -1,0 +1,61 @@
+import os
+ROOT = os.environ.get('ANTZY_BASE', 'http://127.0.0.1:18931/')
+import json, sys
+from playwright.sync_api import sync_playwright
+B=ROOT+'classic/'
+errs=[]; fails=[]
+def chk(n,c,extra=''):
+    print(('PASS ' if c else 'FAIL ')+n+(' '+str(extra) if (extra and not c) else '')); 
+    if not c: fails.append(n)
+with sync_playwright() as p:
+    b=p.chromium.launch(); ctx=b.new_context(viewport={'width':390,'height':844},accept_downloads=True); pg=ctx.new_page()
+    pg.on('pageerror',lambda e:errs.append(str(e))); pg.on('console',lambda m: errs.append(m.text) if m.type=='error' and '404' not in m.text else None)
+    pg.goto(B); pg.wait_for_timeout(800)
+    for h in ['#home','#hooks','#compose','#compose/remix','#cal/month','#cal/queue','#reels/lib','#reels/num','#more/menu','#more/accounts','#more/billing','#more/help','#settings','#grow/streak']:
+        pg.goto(B+h); pg.wait_for_timeout(250); chk('route '+h, len(pg.inner_text('main'))>80)
+    # composer
+    pg.goto(B+'#compose'); pg.wait_for_timeout(300)
+    pg.click('[data-act=cnet][data-v=tiktok]'); pg.click('[data-act=cnet][data-v=youtube]')
+    pg.fill('#q_caption','3 mistakes I made picking a launch date\nThe long story behind it, in my own words.\nSave this for your next launch.\n#timing #business')
+    pg.fill('#q_title','Launch date mistakes')
+    pg.click('[data-act=qbest]'); pg.wait_for_timeout(200)
+    pg.click('[data-act=qsave]'); pg.wait_for_timeout(400)
+    st=pg.evaluate('RCApp.state().queue.map(q=>q.network)')
+    chk('composer queued 3 networks', sorted(st)==['instagram','tiktok','youtube'], st)
+    chk('went to queue', '#cal/queue' in pg.url)
+    pg.click('[data-act=qapprove] >> nth=0'); pg.wait_for_timeout(200)
+    with pg.expect_download() as d: pg.click('[data-act=qdl]')
+    chk('queue.json download', d.value.suggested_filename=='queue.json')
+    pg.goto(B+'#cal/month'); pg.wait_for_timeout(300)
+    pg.click('.cd:not(.empty) >> nth=10'); pg.wait_for_timeout(200)
+    chk('calendar day select', pg.locator('.cd.sel').count()==1)
+    pg.click('[data-act=calnav][data-d="1"]'); pg.wait_for_timeout(200)
+    # remix
+    pg.goto(B+'#compose/remix'); pg.wait_for_timeout(300)
+    pg.fill('#rx_link','https://www.instagram.com/reel/abc/')
+    pg.fill('#rx_tr','0:00 I lost 6 kg eating this breakfast.\n0:04 It wasn\'t the food. Nobody tells you this part.\n0:10 Then I stopped skipping sleep, and the scale moved.\n0:20 Now I weigh in on Sundays. Save this for your next reset.')
+    pg.fill('#rx_cap','POV: you finally stop guessing\nThe full story below. Save this.\n#reset #sleep')
+    pg.click('[data-act=rxrun]'); pg.wait_for_timeout(400)
+    t=pg.inner_text('#rxOut')
+    chk('breakdown shown', 'Specific result' in t and 'Hook options' in t and 'Make the video' in t.replace('MAKE THE VIDEO','Make the video') or 'MAKE THE VIDEO' in t, t[:300])
+    chk('scenes present', pg.locator('[data-sv]').count()==4)
+    chk('coming soon note', 'HeyGen' in t)
+    pg.fill('[data-sv="1"]','I lost 6 kg eating this breakfast. It wasn\'t the food. Nobody tells you this part.')
+    pg.wait_for_timeout(200)
+    chk('verbatim warning', 'repeats 6 or more words' in pg.inner_text('#rxChk'), pg.inner_text('#rxChk'))
+    pg.fill('[data-sv="1"]','Own words here.')
+    pg.click('[data-act=rxdur][data-v="45"]'); pg.wait_for_timeout(200)
+    with pg.expect_download() as d: pg.click('[data-act=rxjson]')
+    path=d.value.path(); j=json.load(open(path))
+    chk('json schema', j['schema']=='antzy.video-brief' and len(j['scenes'])==4 and j['totalSeconds']==45 and j['generation']['status']=='not_requested')
+    chk('json has no source transcript', 'Nobody tells you' not in json.dumps(j))
+    print(json.dumps(j,indent=1)[:900])
+    pg.click('[data-act=rxsave]'); pg.wait_for_timeout(200)
+    chk('saved', pg.evaluate('RCApp.state().remix.length')==1)
+    pg.click('[data-act=rxcompose]'); pg.wait_for_timeout(300)
+    chk('to composer w/ caption', '#compose/post' in pg.url and len(pg.input_value('#q_caption'))>10)
+    pg.goto(B+'#compose/remix'); pg.wait_for_timeout(200)
+    pg.screenshot(path='/tmp/antzy-shots-remix.png',full_page=True)
+    pg.goto(B+'#compose'); pg.wait_for_timeout(200); pg.screenshot(path='/tmp/antzy-shots-compose.png',full_page=True)
+    pg.goto(B+'#cal/month'); pg.wait_for_timeout(200); pg.screenshot(path='/tmp/antzy-shots-cal.png',full_page=True)
+    print('errors',errs[:6]); print('FAILS',fails)

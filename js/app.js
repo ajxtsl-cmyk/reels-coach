@@ -588,7 +588,7 @@
   }
   function loadData() {
     var timeout = new Promise(function (res) { setTimeout(function () { res('timeout'); }, 2500); });
-    var load = Promise.all([fetchJSON('data/metricool.json').catch(function () { return null; }), fetchJSON('data/queue-status.json').catch(function () { return null; })]).then(function (a) {
+    var load = Promise.all([fetchJSON('../data/metricool.json').catch(function () { return null; }), fetchJSON('../data/queue-status.json').catch(function () { return null; })]).then(function (a) {
       var ok = a[0] && a[0].source === 'metricool' && Array.isArray(a[0].reels);
       var qs = parseQS(a[1]);
       try { DATA = ok ? normalize(a[0]) : sampleData(); } catch (e) { DATA = sampleData(); }
@@ -832,6 +832,8 @@
 
   /* ---------- REMIX LAB: rule-based breakdown of a pasted transcript/caption + ORIGINAL remake brief ---------- */
   var rx = { link: '', net: 'instagram', views: '', transcript: '', caption: '', fam: '', fmt: '', videoName: '', videoMeta: '', ran: false };
+  // Prefill from the new app's Top 5 "Remix this" (metadata and link only; nothing is downloaded).
+  try { var pre = JSON.parse(sessionStorage.getItem('antzy-remix-prefill') || 'null'); if (pre) { sessionStorage.removeItem('antzy-remix-prefill'); rx.link = pre.link || ''; rx.net = pre.net || 'instagram'; rx.views = pre.views ? String(pre.views) : ''; rx.caption = pre.title || ''; } } catch (e) {}
   var rxPreview = '';
   var FAM_RULES = [
     [1, /(three|3) seconds (later|before)|didn'?t (realise|realize|see|notice)|before anyone|almost (ruined|lost)|let me (back up|rewind)|day 1 vs|she said yes|opened the door|this is the moment|worth it\?/i],
@@ -1390,6 +1392,6 @@
   /* ---------- boot ---------- */
   if (!location.hash) history.replaceState(null, '', '#home');
   loadData().then(function () { render(); });
-  if ('serviceWorker' in navigator && /^https:$/.test(location.protocol)) navigator.serviceWorker.register('sw.js').catch(function () {});
+  if ('serviceWorker' in navigator && /^https:$/.test(location.protocol)) navigator.serviceWorker.register('../sw.js').catch(function () {});
   window.RCApp = { state: function () { return S; }, data: function () { return DATA; } };
 })();

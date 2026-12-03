@@ -4,24 +4,25 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Antzy</title>
-<meta name="description" content="A phone-first coach for Instagram reels: hooks, scorecard, checklist, 48-hour hot streak plan, second life and a 30-day plan.">
+<meta name="description" content="Post once to Instagram, Facebook, TikTok and YouTube. Captions in BM, EN and 中文. You approve everything.">
 <meta name="robots" content="noindex,nofollow">
-<meta name="theme-color" content="#1d1d1b">
+<meta name="theme-color" content="#f3f4ef">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Antzy">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <link rel="icon" type="image/png" href="icons/icon-192.png">
-<link rel="stylesheet" href="css/style.css">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@700;800&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="css/antzy.css">
 </head>
 <body>
 <div id="app" aria-live="polite"></div>
-<nav id="tabs" class="tabs" aria-label="Main"></nav>
+<nav id="tabs" aria-label="Main"></nav>
 <div id="toast" class="toast" role="status"></div>
 <noscript><p style="padding:24px;font:16px sans-serif">Antzy needs JavaScript.</p></noscript>
-<script src="js/data.js"></script>
-<script src="js/app.js"></script>
+<script src="vendor/supabase-2.109.0.js"></script>
+<script type="module" src="js/antzy/main.js"></script>
 </body>
 </html>
