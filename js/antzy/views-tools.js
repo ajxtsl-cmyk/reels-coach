@@ -122,7 +122,9 @@ R['more/connections'] = r => {
 // Before any login: show exactly which permissions Antzy asks for and why (same list the server requests).
 A.connect = el => {
   const n = el.dataset.n; if (!n) return;
-  const list = PERMISSIONS[n].map(p => `<li><code>${esc(p.scope)}</code><span class="small">${esc(t(`perm.${n}.${p.scope}`, p.why))}</span></li>`).join('');
+  // Instagram: the server says which Meta login setup is active (Unified Login by default, or the older Instagram Login).
+  const key = n === 'instagram' && S.status?.networks?.instagram?.flow === 'instagram_login' ? 'instagram_login' : n;
+  const list = PERMISSIONS[key].map(p => `<li><code>${esc(p.scope)}</code><span class="small">${esc(t(`perm.${key}.${p.scope}`, p.why))}</span></li>`).join('');
   sheet(`<p><b>${esc(t('conn.permTitle', 'Antzy will ask {n} for these permissions:', { n: NET(n) }))}</b></p><ul class="perms">${list}</ul>
     <p class="tiny muted">${esc(t('conn.permNote', 'You can remove access at any time by disconnecting here or in your {n} settings.', { n: NET(n) }))}</p>`,
     [{ label: t('conn.continue', 'Continue to {n}', { n: NET(n) }), primary: true, act: () => connectGo(el, n) }], { title: t('conn.connectTo', 'Connect {n}', { n: NET(n) }) });

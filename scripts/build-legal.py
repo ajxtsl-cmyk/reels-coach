@@ -65,11 +65,11 @@ We are the data user of your personal data under Malaysia’s Personal Data Prot
 
 <h2>5. Social network data (Meta, TikTok, Google/YouTube)</h2>
 <p>When you connect an account you sign in on that network’s own page and choose what to allow. Antzy uses each network’s official API only to:</p>
-<ul><li><b>Instagram</b> (Instagram API with Instagram Login) — read your professional account’s name and ID, publish the reels you approve, and read insights for those reels (including like and comment counts). Antzy does not request permission to read or manage comments.</li>
-<li><b>Facebook</b> (Facebook Login for Business) — list the Pages you manage so the right Page is used, publish the reels you approve to it, and read their insights.</li>
+<ul><li><b>Instagram</b> (Instagram API with Facebook Login for Business) — read the name, ID and follower count of the Instagram professional account your business shares with Antzy, publish the reels you approve, and read insights for those reels (including like and comment counts). Antzy does not request permission to read or manage comments.</li>
+<li><b>Facebook</b> (Facebook Login for Business) — list the Pages your business shares with Antzy so the right Page is used, publish the reels you approve to it, and read their insights.</li>
 <li><b>TikTok</b> (Login Kit, Content Posting API) — read your basic profile and posting settings, post the videos you approve with the privacy and interaction settings you choose, and read their view, like, comment and share counts.</li>
 <li><b>YouTube</b> (YouTube Data API, YouTube Analytics API) — see section 6.</li></ul>
-<p>Disconnecting a network in Antzy (More → Connections) deletes its saved tokens at once. If a network tells us access was revoked or the login stopped working, the saved tokens are deleted within 7 days. You can also remove Antzy’s access on the network itself: Instagram/Facebook <i>Settings → Apps and websites</i>, TikTok <i>Settings → Security → Manage app permissions</i>, Google <a href="https://myaccount.google.com/permissions">myaccount.google.com/permissions</a>.</p>
+<p>Disconnecting a network in Antzy (More → Connections) deletes its saved tokens at once. If a network tells us access was revoked or the login stopped working, the saved tokens are deleted within 7 days. You can also remove Antzy’s access on the network itself: Instagram/Facebook <i>Meta Business Suite → Settings → Business integrations</i>, TikTok <i>Settings → Security → Manage app permissions</i>, Google <a href="https://myaccount.google.com/permissions">myaccount.google.com/permissions</a>.</p>
 
 <h2>6. Google and YouTube</h2>
 <p>Antzy uses <b>YouTube API Services</b>. By connecting YouTube you also agree to the <a href="https://www.youtube.com/t/terms">YouTube Terms of Service</a>, and Google’s handling of data is described in the <a href="https://policies.google.com/privacy">Google Privacy Policy</a>.</p>
@@ -208,8 +208,7 @@ DELETION = f'''
 <h2>Remove only one network</h2>
 <p>In Antzy go to <b>More → Connections</b> and tap <b>Disconnect</b>. The saved login for that network is deleted at once; posts already published on the network stay there.</p>
 <p>You can also remove Antzy’s access on the network itself; Antzy then deletes the saved login within 7 days:</p>
-<ul><li><b>Instagram</b>: Settings → Website permissions / Apps and websites → Antzy → Remove.</li>
-<li><b>Facebook</b>: Settings &amp; privacy → Settings → Apps and websites → Antzy → Remove.</li>
+<ul><li><b>Instagram and Facebook</b>: Meta Business Suite → Settings → Business integrations (or Facebook Settings &amp; privacy → Settings → Business integrations) → Antzy → Remove. Older Instagram connections: Instagram Settings → Website permissions → Apps and websites → Antzy → Remove.</li>
 <li><b>TikTok</b>: Settings and privacy → Security → Manage app permissions → Antzy → Remove access.</li>
 <li><b>Google / YouTube</b>: <a href="https://myaccount.google.com/permissions">myaccount.google.com/permissions</a> → Antzy → Remove access.</li></ul>
 

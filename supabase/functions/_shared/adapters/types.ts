@@ -17,6 +17,8 @@ export interface NetworkAdapter {
   network: Network;
   /** env/Vault names this adapter needs for live use */
   requiredConfig: string[];
+  /** optional: when an adapter accepts more than one set of settings, report what is missing for the recommended one */
+  missingConfig?(): Promise<string[]>;
   authUrl(p: { state: string; redirectUri: string; codeChallenge: string }): Promise<string>;
   exchange(p: { code: string; redirectUri: string; codeVerifier: string }): Promise<ConnectResult>;
   refresh?(p: { refreshToken: string | null; accessToken: string; meta: Record<string, any> }): Promise<Partial<ConnectResult>>;

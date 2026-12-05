@@ -30,27 +30,67 @@ Dashboard → Authentication:
    turn off "Confirm email" for a closed beta. Customise the confirm / reset templates with the Antzy name.
 3. Optional: Attack Protection → leaked-password protection (Pro plan feature; the free plan shows a warning).
 
-## 1. Instagram (Instagram API with Instagram Login)
+## 1. Instagram (Instagram API with **Unified Login** — Facebook Login for Business)
 
-1. https://developers.facebook.com/apps → Create app → use case **"Manage messaging & content on Instagram"** (Business type).
-2. Instagram → **API setup with Instagram login** → Business login settings → OAuth redirect URI:
+Meta app **Antzy** · App ID `1934246954407699` · business portfolio *Antzy* (`2049738442369692`).
+Use case **"Manage messaging & content on Instagram" → API setup with Unified login**. There is no separate Instagram app ID/secret in this setup;
+the login is Facebook Login for Business with a *configuration*, and it returns a **Business Integration System User (BISU) token** for the
+business that connects (not a user token). That token does not expire, needs no Facebook Page, and all calls go to `graph.facebook.com`.
+Docs: [Unified Login get started](https://developers.facebook.com/documentation/instagram-platform/instagram-api-with-unified-login/get-started) ·
+[permissions](https://developers.facebook.com/documentation/instagram-platform/instagram-api-with-unified-login/permissions) ·
+[Facebook Login for Business](https://developers.facebook.com/docs/facebook-login/facebook-login-for-business).
+
+1. **Facebook Login for Business → Configurations → Create configuration** (see the exact spec below) and copy its **Configuration ID**.
+2. **Facebook Login for Business → Settings → Valid OAuth Redirect URIs** — add both:
    `https://witiqhvwneakocpvbqyo.supabase.co/functions/v1/api/connect/callback/instagram`
-3. Permissions used: `instagram_business_basic`, `instagram_business_content_publish`, `instagram_business_manage_insights` (comment counts come from insights; Antzy does not request `instagram_business_manage_comments`).
-4. Secrets: `IG_APP_ID` (Instagram app ID), `IG_APP_SECRET` (Instagram app secret). Optional `IG_GRAPH_VERSION` (default `v23.0`).
-5. **Review**: until App Review grants *Advanced Access* for those permissions, only Instagram accounts added as testers (App roles → Instagram testers) can connect.
-   Needs Business Verification of the Meta business, a privacy policy URL, a data-deletion URL/instructions, and a screencast of: connect → upload → approve → post → insights.
-6. Accounts must be **professional** (Business or Creator). Trial reels: Instagram decides eligibility; Antzy holds a trial reel with a message if the account is not eligible (`TRIAL_REEL_FALLBACK=hold|normal`, default hold).
-
-## 2. Facebook Pages (reels)
-
-1. Same Meta developer account, a **Business** app with **Facebook Login for Business** (can be the same app as Instagram or a second one).
-2. Facebook Login for Business → Settings → Valid OAuth redirect URIs:
    `https://witiqhvwneakocpvbqyo.supabase.co/functions/v1/api/connect/callback/facebook`
-   Optional: create a *Configuration* (Login for Business → Configurations) and set its ID as `META_LOGIN_CONFIG_ID`.
-3. Permissions: `pages_show_list`, `pages_read_engagement`, `pages_manage_posts`, `read_insights`, `business_management`.
-4. Secrets: `META_APP_ID`, `META_APP_SECRET` (optional `FB_GRAPH_VERSION`, `META_LOGIN_CONFIG_ID`).
-5. **Review**: Advanced Access for those permissions via App Review + Business Verification. Before review only app admins/developers/testers can connect.
-   Antzy posts to the first Page the user grants (multi-Page choice is a later version). Reels must be 3–90 s.
+   Keep *Client OAuth login*, *Web OAuth login*, *Enforce HTTPS* and *Use Strict Mode for redirect URIs* on. *Require app secret* may be on: Antzy sends `appsecret_proof` on every call.
+3. Permissions used (Unified Login names): `instagram_basic`, `instagram_content_publish`, `instagram_manage_insights` (comment counts come from insights; no comment or message management).
+   The `instagram_business_*` permissions shown under "API setup with Instagram login" belong to the other setup and are not used by this flow.
+4. Secrets: `META_APP_ID`, `META_APP_SECRET` (App settings → Basic), `META_IG_LOGIN_CONFIG_ID`. Optional `IG_GRAPH_VERSION` (default `v27.0`).
+   Instagram stays dry-run until all three are set.
+5. **Testing before review**: the person connecting must have a role on the app (admin/developer/tester), and their Instagram professional account must be in a business portfolio they can share.
+6. **Review**: Advanced Access for `instagram_basic`, `instagram_content_publish`, `instagram_manage_insights` **and `public_profile`** (required for Facebook Login for Business apps), Business Verification, app in **Live** mode,
+   privacy policy / terms / data-deletion URLs (section 9) and a screencast: connect → upload → approve → post → insights.
+7. Accounts must be **professional** (Business or Creator). Trial reels: Instagram decides eligibility; Antzy holds a trial reel with a message if the account is not eligible (`TRIAL_REEL_FALLBACK=hold|normal`, default hold).
+8. Older setup still supported: an app on *API setup with Instagram login* can instead set `IG_APP_ID` + `IG_APP_SECRET` (scopes `instagram_business_basic,…content_publish,…manage_insights`, host `graph.instagram.com`).
+   If both sets exist, Unified Login wins for new connections; existing connections keep working on the setup they were made with.
+
+**Configuration spec — "Antzy – Instagram"**
+
+| Field | Value |
+| --- | --- |
+| Name | `Antzy – Instagram` |
+| Login variation | General (not WhatsApp Embedded Signup) |
+| Access token type | **System-user access token** (Business Integration System User) |
+| Token expiration | **Never** |
+| Assets | **Instagram accounts** only (no Pages, ad accounts, pixels, catalogs) |
+| Permissions | `instagram_basic`, `instagram_content_publish`, `instagram_manage_insights` (only) |
+
+After saving, the configuration should show **"Instagram Login Compatible"** and be selectable under *API setup with Unified login*.
+If the portal insists on `instagram_manage_messages`, leave Antzy's code as is (it never calls messaging) but note in App Review that it is not used, or remove it if allowed.
+
+## 2. Facebook Pages (reels) — same Meta app
+
+1. Same app (**Antzy**, `1934246954407699`): Add use case **"Manage everything on your Page"** (Pages API), then add the permissions below.
+2. Create a second Facebook Login for Business configuration (spec below) and copy its ID. Redirect URI (already added in 1.2):
+   `https://witiqhvwneakocpvbqyo.supabase.co/functions/v1/api/connect/callback/facebook`
+3. Permissions: `pages_show_list`, `pages_read_engagement`, `pages_manage_posts`, `read_insights`, `business_management` (Meta requires it when a system-user token manages a Page).
+4. Secrets: `META_APP_ID`, `META_APP_SECRET` (shared with Instagram), `META_FB_LOGIN_CONFIG_ID` (older name `META_LOGIN_CONFIG_ID` also works). Optional `FB_GRAPH_VERSION` (default `v27.0`).
+   Facebook stays dry-run until a configuration ID is set. With a system-user token Antzy skips the long-lived exchange and gets the Page token from `/me/accounts`.
+5. **Review**: Advanced Access for those permissions via App Review + Business Verification. Before review only people with a role on the app can connect.
+   Antzy posts to the first Page the business shares (multi-Page choice is a later version). Reels must be 3–90 s.
+
+**Configuration spec — "Antzy – Facebook Page"**
+
+| Field | Value |
+| --- | --- |
+| Name | `Antzy – Facebook Page` |
+| Login variation | General |
+| Access token type | **System-user access token** |
+| Token expiration | **Never** |
+| Assets | **Pages** only |
+| Permissions | `pages_show_list`, `pages_read_engagement`, `pages_manage_posts`, `read_insights`, `business_management` |
 
 ## 3. TikTok (Content Posting API — Direct Post)
 

@@ -1,9 +1,9 @@
 // Antzy API: connections (OAuth + sandbox), caption drafts, billing (Stripe MYR, test mode), account deletion, on-demand jobs.
 import { admin, userFrom, notify } from '../_shared/db.ts';
-import { cfg, appUrl, callbackUrl, missing } from '../_shared/env.ts';
+import { cfg, appUrl, callbackUrl } from '../_shared/env.ts';
 import { CORS, json, fail } from '../_shared/http.ts';
 import { seal, randomString, pkceChallenge } from '../_shared/crypto.ts';
-import { LIVE, liveStatus, type Network } from '../_shared/adapters/index.ts';
+import { LIVE, liveStatus, missingFor, type Network } from '../_shared/adapters/index.ts';
 import { draft } from '../_shared/llm.ts';
 import { stripeKey, stripe, checkoutBody, verifyWebhook } from '../_shared/billing.ts';
 import { runPublish, runInsights } from '../_shared/store.ts';
@@ -36,7 +36,7 @@ Deno.serve(async (req) => {
     if (path === '/connect/start') {
       const net = body.network as Network;
       if (!isNet(net)) return fail('Unknown network');
-      const m = await missing(LIVE[net].requiredConfig);
+      const m = await missingFor(net);
       if (m.length) return json({ live: false, missing: m, message: `${NAME[net]} login is not switched on yet. You can use a sandbox connection to try Antzy.` });
       const state = randomString(16), verifier = randomString(32);
       await admin().rpc('srv_put_oauth_state', { p_state: state, p_owner: user.id, p_network: net, p_verifier: verifier, p_redirect: body.returnTo || null });

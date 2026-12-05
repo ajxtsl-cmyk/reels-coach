@@ -5,6 +5,7 @@ const cache = new Map<string, { v: string | null; at: number }>();
 export async function cfg(name: string): Promise<string | null> {
   const e = Deno.env.get(name);
   if (e) return e;
+  if (Deno.env.get('ANTZY_CONFIG_ENV_ONLY') === '1') return null; // unit tests: never reach Vault
   const c = cache.get(name);
   if (c && Date.now() - c.at < 60_000) return c.v;
   const { data, error } = await admin().rpc('srv_config', { k: name });

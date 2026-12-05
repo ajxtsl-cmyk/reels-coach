@@ -3,7 +3,14 @@ export const NETWORKS = ['instagram', 'facebook', 'tiktok', 'youtube'];
 // Permissions Antzy asks each network for, with the reason shown to the user before connecting.
 // The adapters build their OAuth scope lists from this, so the screen and the real request never drift apart.
 export const PERMISSIONS = {
+  // Instagram API with Unified Login (Facebook Login for Business, config_id). The permissions come from the
+  // configuration in the Meta App Dashboard; this list must match it.
   instagram: [
+    { scope: 'instagram_basic', why: 'Show which Instagram professional account you shared (username, ID and follower count).' },
+    { scope: 'instagram_content_publish', why: 'Publish the reels you approve, at the time you choose. Nothing is posted without your approval.' },
+    { scope: 'instagram_manage_insights', why: 'Read views, reach, likes, comment counts, shares and saves of reels Antzy posted, for your Insights.' }],
+  // Older Instagram API with Instagram Login (only for apps that still have an Instagram app ID).
+  instagram_login: [
     { scope: 'instagram_business_basic', why: 'Show which Instagram professional account is connected (name and ID).' },
     { scope: 'instagram_business_content_publish', why: 'Publish the reels you approve, at the time you choose. Nothing is posted without your approval.' },
     { scope: 'instagram_business_manage_insights', why: 'Read views, reach, likes, comment counts, shares and saves of reels Antzy posted, for your Insights.' }],
@@ -12,7 +19,7 @@ export const PERMISSIONS = {
     { scope: 'pages_read_engagement', why: 'Read the Page name and basic engagement counts.' },
     { scope: 'pages_manage_posts', why: 'Publish the reels you approve to your Page. Nothing is posted without your approval.' },
     { scope: 'read_insights', why: 'Read plays and watch time of reels Antzy posted, for your Insights.' },
-    { scope: 'business_management', why: 'Find Pages that belong to your business portfolio.' }],
+    { scope: 'business_management', why: 'Needed by Meta when a business shares its Page with Antzy through a business login.' }],
   tiktok: [
     { scope: 'user.info.basic', why: 'Show which TikTok account is connected (display name and avatar).' },
     { scope: 'video.publish', why: 'Post the videos you approve, with the privacy and interaction settings you choose. Nothing is posted without your approval.' },
