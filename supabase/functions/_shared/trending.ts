@@ -15,7 +15,8 @@ export const youtubeProvider: TrendingProvider = {
     const key = (await cfg('YOUTUBE_API_KEY'))!, shortsMax = Number(await cfg('SHORTS_MAX_SEC')) || 180;
     const after = new Date(Date.now() - WIN_MS[window]).toISOString();
     const q = new URLSearchParams({ part: 'id', type: 'video', order: 'viewCount', publishedAfter: after, regionCode: region, maxResults: '50', key });
-    if (format === 'shorts') q.set('videoDuration', 'short');
+    // Shorts: under 4 min (then filtered to SHORTS_MAX_SEC). Videos: 4–20 min, so a month of Shorts does not crowd them out of the 50 results.
+    q.set('videoDuration', format === 'shorts' ? 'short' : 'medium');
     if (niche) q.set('q', niche);
     const s = await fetchJson('https://www.googleapis.com/youtube/v3/search?' + q);
     if (!s.ok) throw new Error('YouTube search: ' + (s.body?.error?.message || s.status));
