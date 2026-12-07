@@ -1,0 +1,4 @@
+# Cloudflare Pages redirects (ignored by GitHub Pages). Antzy routes with #hash, so no SPA fallback is needed;
+# unknown paths get 404.html. Old GitHub-style links (/reels-coach/...) go to the same page at the root.
+/reels-coach    /    301
+/reels-coach/*  /:splat  301

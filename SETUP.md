@@ -146,6 +146,21 @@ Without a key, captions come from Antzy's BM / EN / 中文 templates (works now)
 `ANTZY_APP_URL` (default the GitHub Pages URL; set when you move to a custom domain), `MIN_GAP_MINUTES` (30), `MAX_PUBLISH_ATTEMPTS` (3),
 `DAILY_LIMIT_INSTAGRAM|FACEBOOK|TIKTOK|YOUTUBE` (per account per 24 h; defaults 100/30/15/100 — re-check each network's current limit).
 
+## 8b. Hosting on Cloudflare Pages (Direct Upload)
+
+1. Build the zip: `scripts/build-cloudflare.sh` → `/workspace/antzy-notes/antzy-cloudflare.zip` (index.html at the zip root; allowlisted files only; fails on secret-looking values).
+2. Cloudflare → Workers & Pages → Create → Pages → **Upload assets** → project name **`antzy`** → drop the zip. Later uploads: the project → *Create deployment*.
+3. The app uses relative paths and #hash routing, so the same files work at `https://antzy.pages.dev/`, a custom domain and GitHub Pages `/reels-coach/`.
+   `_headers` adds security headers; `_redirects` sends old `/reels-coach/...` links to the root; `404.html` handles unknown paths.
+4. Return links after a network login, Stripe checkout or the billing portal go back to the site the user started from when it is
+   GitHub Pages `/reels-coach/`, `https://antzy.pages.dev`, `https://<preview>.antzy.pages.dev`, or an origin in **`ANTZY_APP_ORIGINS`**
+   (comma-separated, e.g. `https://app.antzy.my,https://*.other-name.pages.dev`). Anything else falls back to `ANTZY_APP_URL` (default GitHub Pages).
+   If the project gets a different name or a custom domain, add it to `ANTZY_APP_ORIGINS` (Vault or Edge Function secrets), and set `ANTZY_APP_URL` to the main address once it moves.
+5. Supabase → Authentication → URL Configuration → **Redirect URLs**: add `https://antzy.pages.dev/**` and `https://*.antzy.pages.dev/**` (and the custom domain).
+   Set **Site URL** to the address you want sign-up / reset emails to fall back to.
+6. Meta, TikTok and Google OAuth redirect URIs do **not** change (they point at the Supabase function). The TikTok URL-prefix verification file is for github.io only;
+   if TikTok needs the new domain, verify it separately. Update the privacy / terms / data-deletion URLs in each developer portal only if you switch them to the new domain.
+
 ## 9. Before public launch
 
 * Legal pages (built from `scripts/build-legal.py`; edit the facts at the top and re-run):

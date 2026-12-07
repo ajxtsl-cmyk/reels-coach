@@ -194,3 +194,21 @@ Deno.test('facebook: stays dry-run until a Facebook Login for Business configura
   assertEquals(u.searchParams.get('config_id'), 'fbcfg'); assertEquals(u.searchParams.has('scope'), false);
   done();
 });
+
+Deno.test('app return links: GitHub Pages, Cloudflare Pages (incl. previews) and ANTZY_APP_ORIGINS only', async () => {
+  Deno.env.set('ANTZY_CONFIG_ENV_ONLY', '1'); Deno.env.delete('ANTZY_APP_URL'); Deno.env.delete('ANTZY_APP_ORIGINS');
+  const { appUrl, isAllowedApp, DEFAULT_APP_URL } = await import('../_shared/env.ts');
+  try {
+    assertEquals(await appUrl(), DEFAULT_APP_URL);
+    assertEquals(await appUrl('https://ajxtsl-cmyk.github.io/reels-coach/index.html'), 'https://ajxtsl-cmyk.github.io/reels-coach/');
+    assertEquals(await appUrl('https://antzy.pages.dev/'), 'https://antzy.pages.dev/');
+    assertEquals(await appUrl('https://3f2a1b.antzy.pages.dev/'), 'https://3f2a1b.antzy.pages.dev/');
+    for (const bad of ['https://evil.com/', 'https://antzy.pages.dev.evil.com/', 'https://a.b.antzy.pages.dev/', 'http://antzy.pages.dev/', 'https://other.pages.dev/', 'https://ajxtsl-cmyk.github.io/other/', 'https://x@antzy.pages.dev/', 'javascript:alert(1)', ''])
+      assertEquals(await isAllowedApp(bad), false, bad);
+    assertEquals(await appUrl('https://evil.com/'), DEFAULT_APP_URL);
+    Deno.env.set('ANTZY_APP_ORIGINS', 'https://app.antzy.my, https://*.antzy-2.pages.dev');
+    assert(await isAllowedApp('https://app.antzy.my/'));
+    assert(await isAllowedApp('https://abc.antzy-2.pages.dev/'));
+    assertEquals(await isAllowedApp('https://antzy-2.pages.dev/'), false);
+  } finally { Deno.env.delete('ANTZY_APP_ORIGINS'); Deno.env.delete('ANTZY_CONFIG_ENV_ONLY'); }
+});

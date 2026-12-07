@@ -1,6 +1,6 @@
 // Antzy API: connections (OAuth + sandbox), caption drafts, billing (Stripe MYR, test mode), account deletion, on-demand jobs.
 import { admin, userFrom, notify } from '../_shared/db.ts';
-import { cfg, appUrl, callbackUrl } from '../_shared/env.ts';
+import { cfg, appUrl, isAllowedApp, callbackUrl } from '../_shared/env.ts';
 import { CORS, json, fail } from '../_shared/http.ts';
 import { seal, randomString, pkceChallenge } from '../_shared/crypto.ts';
 import { LIVE, liveStatus, missingFor, type Network } from '../_shared/adapters/index.ts';
@@ -39,7 +39,7 @@ Deno.serve(async (req) => {
       const m = await missingFor(net);
       if (m.length) return json({ live: false, missing: m, message: `${NAME[net]} login is not switched on yet. You can use a sandbox connection to try Antzy.` });
       const state = randomString(16), verifier = randomString(32);
-      await admin().rpc('srv_put_oauth_state', { p_state: state, p_owner: user.id, p_network: net, p_verifier: verifier, p_redirect: body.returnTo || null });
+      await admin().rpc('srv_put_oauth_state', { p_state: state, p_owner: user.id, p_network: net, p_verifier: verifier, p_redirect: (await isAllowedApp(String(body.appUrl || ''))) ? String(body.appUrl) : null });
       return json({ live: true, url: await LIVE[net].authUrl({ state, redirectUri: callbackUrl(net), codeChallenge: await pkceChallenge(verifier) }) });
     }
     if (path === '/connect/sandbox') {
@@ -72,7 +72,7 @@ Deno.serve(async (req) => {
       const sk = await stripeKey();
       if (!sk.key) return json({ dryRun: true, reason: sk.reason, message: 'Payments are not switched on yet (test mode). Nothing was charged.' });
       const { data: sub } = await admin().from('subscriptions').select('*').eq('owner_id', user.id).maybeSingle();
-      const app = await appUrl();
+      const app = await appUrl(body.appUrl);
       const s = await stripe(sk.key, 'checkout/sessions', checkoutBody({ plan, ownerId: user.id, email: user.email!, customerId: sub?.stripe_customer_id, successUrl: app + '#more/billing?paid=1', cancelUrl: app + '#more/billing' }));
       return json({ url: s.url, testMode: sk.key.startsWith('sk_test_') });
     }
@@ -80,7 +80,7 @@ Deno.serve(async (req) => {
       const sk = await stripeKey(); if (!sk.key) return json({ dryRun: true, reason: sk.reason });
       const { data: sub } = await admin().from('subscriptions').select('stripe_customer_id').eq('owner_id', user.id).maybeSingle();
       if (!sub?.stripe_customer_id) return fail('No billing account yet');
-      const s = await stripe(sk.key, 'billing_portal/sessions', { customer: sub.stripe_customer_id, return_url: (await appUrl()) + '#more/billing' });
+      const s = await stripe(sk.key, 'billing_portal/sessions', { customer: sub.stripe_customer_id, return_url: (await appUrl(body.appUrl)) + '#more/billing' });
       return json({ url: s.url });
     }
     if (path === '/account/delete') {
@@ -103,13 +103,14 @@ Deno.serve(async (req) => {
 });
 
 async function oauthCallback(network: string, url: URL) {
-  const app = await appUrl();
+  let app = await appUrl();
   const back = (q: string) => Response.redirect(`${app}#more/connections?${q}`, 302);
   if (!isNet(network)) return back('error=' + encodeURIComponent('Unknown network'));
   const err = url.searchParams.get('error_description') || url.searchParams.get('error');
   const state = url.searchParams.get('state') || '', code = url.searchParams.get('code') || '';
   const { data } = await admin().rpc('srv_take_oauth_state', { p_state: state });
   const st = (data || [])[0];
+  if (st?.redirect_to) app = await appUrl(st.redirect_to); // back to the site the user started from (GitHub Pages, Cloudflare Pages, custom domain)
   if (!st || st.network !== network) return back('error=' + encodeURIComponent('That login link expired. Tap Connect again.'));
   if (err || !code) return back(`network=${network}&error=` + encodeURIComponent(err || 'Login was cancelled'));
   try {

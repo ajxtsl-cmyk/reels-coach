@@ -226,7 +226,7 @@ function demoPublish() {
 
 export async function connect(network) {
   if (S.mode === 'demo') return { live: false, missing: [], demo: true };
-  const r = await callApi('/connect/start', { network, returnTo: location.hash });
+  const r = await callApi('/connect/start', { network, appUrl: appUrl() });
   if (r.live && r.url) { location.href = r.url; return { redirecting: true }; }
   return r;
 }
@@ -244,8 +244,8 @@ export async function refreshInsights() {
   if (S.mode === 'demo') return { refreshed: 0 };
   const r = await callApi('/insights/refresh', {}); await loadLive(); return r;
 }
-export async function checkout(plan) { if (S.mode === 'demo') return { dryRun: true, reason: 'demo' }; return callApi('/billing/checkout', { plan }); }
-export async function billingPortal() { if (S.mode === 'demo') return { dryRun: true, reason: 'demo' }; return callApi('/billing/portal', {}); }
+export async function checkout(plan) { if (S.mode === 'demo') return { dryRun: true, reason: 'demo' }; return callApi('/billing/checkout', { plan, appUrl: appUrl() }); }
+export async function billingPortal() { if (S.mode === 'demo') return { dryRun: true, reason: 'demo' }; return callApi('/billing/portal', { appUrl: appUrl() }); }
 export async function deleteAccount() {
   if (S.mode === 'demo') { resetDemo(); leaveDemo(); return; }
   await callApi('/account/delete', { confirm: 'DELETE' }); await client().auth.signOut().catch(() => {}); leaveDemo(); S.user = null; S.mode = null;

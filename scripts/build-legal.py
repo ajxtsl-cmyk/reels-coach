@@ -20,7 +20,6 @@ def page(slug, title, body, desc):
     return f'''<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{title} · Antzy</title><meta name="description" content="{desc}">
-<link rel="canonical" href="{APP}{slug}/">
 <link rel="icon" href="../icons/icon-192.png"><link rel="stylesheet" href="../css/legal.css"></head>
 <body><div class="wrap">
 <header class="lg"><a class="logo" href="../"><span class="dot" aria-hidden="true"></span>Antzy</a><a href="../">Open the app</a></header>
@@ -37,7 +36,7 @@ PRIVACY = f'''
 Logins to your social accounts are stored encrypted. We do not sell or rent your data, we do not show ads, and you can delete everything from the app at any time.</div>
 
 <h2>1. Who we are</h2>
-<p>Antzy (the app at <a href="{APP}">{APP}</a>) is operated by {COMPANY} (company no. {COMPANY_NO}), {ADDRESS}, Malaysia (“we”, “us”). The person responsible is Jax Low.
+<p>Antzy (the web app at <a href="../">this website’s home page</a>, also at <a href="{APP}">{APP}</a>) is operated by {COMPANY} (company no. {COMPANY_NO}), {ADDRESS}, Malaysia (“we”, “us”). The person responsible is Jax Low.
 We are the data user of your personal data under Malaysia’s Personal Data Protection Act 2010 (PDPA), as amended. Contact: {CONTACT}.</p>
 
 <h2>2. What Antzy does</h2>
@@ -149,7 +148,7 @@ Penggunaan dan pemindahan maklumat yang diterima daripada Google API oleh Antzy 
 TERMS = f'''
 <h1>Terms of Service</h1>
 <p class="meta">Effective {EFFECTIVE}</p>
-<p>These terms are an agreement between you and {COMPANY} (company no. {COMPANY_NO}), Malaysia (“we”), for the use of Antzy at <a href="{APP}">{APP}</a>. By creating an account or using Antzy you agree to them and to our <a href="../privacy/">Privacy Policy</a>.</p>
+<p>These terms are an agreement between you and {COMPANY} (company no. {COMPANY_NO}), Malaysia (“we”), for the use of the Antzy web app (<a href="../">home page</a>; also at <a href="{APP}">{APP}</a>). By creating an account or using Antzy you agree to them and to our <a href="../privacy/">Privacy Policy</a>.</p>
 
 <h2>1. The service</h2>
 <p>Antzy helps you plan, approve, publish and review short videos on Instagram, Facebook, TikTok and YouTube, with coaching tools and a list of public trending videos. Features may change as we improve the service, and some networks may be unavailable while their app reviews are pending.</p>
@@ -197,7 +196,7 @@ DELETION = f'''
 <p>You can delete your Antzy account and all data linked to it at any time, either yourself in the app or by asking us. This page is also the data deletion instructions URL for our Meta (Instagram and Facebook), TikTok and Google apps.</p>
 
 <h2>Option 1 — delete it yourself in the app (immediate)</h2>
-<ol><li>Open <a href="{APP}">Antzy</a> and sign in.</li>
+<ol><li>Open <a href="../">Antzy</a> and sign in.</li>
 <li>Go to <b>More → Account and billing</b>.</li>
 <li>Tap <b>Delete my account</b> and type <code>DELETE</code> to confirm.</li></ol>
 <p>This immediately deletes your uploaded videos, your account, brand profile, captions, schedules, post records, statistics, notifications, remake list and the saved (encrypted) logins of every connected network. If you have a paid plan, cancel it first in the same screen so you are not billed again.</p>
@@ -219,7 +218,7 @@ DELETION = f'''
 
 <hr id="bm">
 <h1>Arahan pemadaman data</h1>
-<p><b>Dalam aplikasi (serta-merta):</b> buka <a href="{APP}">Antzy</a> → <b>Lagi → Akaun dan bil</b> → <b>Padam akaun saya</b> → taip <code>DELETE</code>. Semua video, akaun, profil jenama, kapsyen, jadual, statistik dan log masuk rangkaian yang disimpan akan dipadam. Batalkan pelan berbayar dahulu.</p>
+<p><b>Dalam aplikasi (serta-merta):</b> buka <a href="../">Antzy</a> → <b>Lagi → Akaun dan bil</b> → <b>Padam akaun saya</b> → taip <code>DELETE</code>. Semua video, akaun, profil jenama, kapsyen, jadual, statistik dan log masuk rangkaian yang disimpan akan dipadam. Batalkan pelan berbayar dahulu.</p>
 <p><b>Melalui e-mel:</b> hantar e-mel ke {CONTACT} dari alamat pendaftaran anda dengan subjek “Delete my Antzy data”. Kami memadam data dalam masa 21 hari dan memaklumkan anda.</p>
 <p><b>Satu rangkaian sahaja:</b> Lagi → Sambungan → Putuskan. Anda juga boleh membuang akses Antzy dalam tetapan Instagram, Facebook, TikTok atau di <a href="https://myaccount.google.com/permissions">myaccount.google.com/permissions</a>; Antzy memadam log masuk yang disimpan dalam masa 7 hari.</p>
 <p>Video yang sudah diterbitkan di rangkaian sosial kekal di akaun anda di sana, dan rekod pembayaran disimpan seperti yang dikehendaki undang-undang cukai.</p>
